@@ -25,7 +25,6 @@ public class GradeAnalyzerTest {
 
     @Test
     void calculateAverage_returnsDouble_notInteger() {
-        // 1 + 2 = 3, divided by 2 = 1.5, not 1
         ArrayList<Integer> scores = new ArrayList<>(Arrays.asList(1, 2));
         assertEquals(1.5, GradeAnalyzer.calculateAverage(scores));
     }
@@ -34,5 +33,14 @@ public class GradeAnalyzerTest {
     void calculateAverage_handlesAllSameValues() {
         ArrayList<Integer> scores = new ArrayList<>(Arrays.asList(88, 88, 88));
         assertEquals(88.0, GradeAnalyzer.calculateAverage(scores));
+    }
+
+    // Additional test
+    @Test
+    void calculateAverage_returnsCorrectAverage_forTenScores() {
+        ArrayList<Integer> scores = new ArrayList<>(
+            Arrays.asList(10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+        );
+        assertEquals(55.0, GradeAnalyzer.calculateAverage(scores));
     }
 }
